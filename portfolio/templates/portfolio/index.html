@@ -1,0 +1,242 @@
+{% load bootstrap5 %}
+
+<!DOCTYPE html>
+<html lang="tet">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio Pessoál | {{ profile.naran_kompletu|default:"Ha'u-nia Portfólio" }}</title>
+    {% bootstrap_css %}
+    <style>
+        :root { --primary-dark: #65c1f7; --primary-blue: #1e40af; --accent-blue: #5c5e61; --bg-soft: #f8fafc; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; color: #1e293b; background-color: #ffffff; }
+        html { scroll-behavior: smooth; }
+        .navbar { background-color: rgba(231, 192, 216, 0.95) !important; backdrop-filter: blur(10px); padding: 15px 0; }
+        .nav-link { font-weight: 500; margin-left: 10px; transition: color 0.3s; }
+        .nav-link:hover { color: #60a5fa !important; }
+        .hero-section { background: linear-gradient(135deg, #768fca 0%, #5c74b4 100%); color: white; padding: 110px 0 90px; }
+        .profile-img { width: 190px; height: 190px; object-fit: cover; border-radius: 50%; border: 5px solid rgba(255, 255, 255, 0.25); box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3); }
+        section { padding: 85px 0; }
+        .section-title { font-weight: 800; color: var(--primary-dark); position: relative; display: inline-block; margin-bottom: 15px; }
+        .section-divider { width: 60px; height: 4px; background: var(--accent-blue); margin: 0 auto 45px; border-radius: 2px; }
+        .custom-card { border: none; border-radius: 16px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05); transition: transform 0.3s ease, box-shadow 0.3s ease; overflow: hidden; }
+        .custom-card:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(149, 169, 237, 0.12); }
+        .skill-badge { background-color: #d6e5e7; color: var(--primary-dark); border: 1px solid #99c0f2; padding: 12px 24px; border-radius: 50px; font-weight: 600; font-size: 0.95rem; box-shadow: 0 4px 12px rgba(15, 19, 21, 0.03); transition: all 0.3s ease; }
+        .skill-badge:hover { background-color: var(--primary-pink); color: rgb(255, 255, 255); border-color: var(--primary-blue); transform: translateY(-3px); }
+        .edu-card { border-left: 5px solid var(--accent-blue); }
+        .form-control { border-radius: 10px; padding: 12px 15px; border: 1px solid #edabdc; }
+        .form-control:focus { border-color: var(--accent-blue); box-shadow: 0 0 0 4px rgba(245, 173, 234, 0.15); }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top shadow-sm">
+    <div class="container">
+        <a class="navbar-brand fw-bold fs-4" href="#home"><i class="bi bi-code-square text-primary me-2"></i>{{ "Portfólio" }}</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+                <li class="nav-item"><a class="nav-link active text-info fw-bold" href="#home">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="#about">About Me</a></li>
+                <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+                <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+                <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+                <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                <li class="nav-item ms-lg-3 mt-2 mt-lg-0"><a class="btn btn-outline-light btn-sm px-3 rounded-pill" href="/admin/" target="_blank"><i class="bi bi-person-lock me-1"></i>Admin</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+{% if messages %}
+<div class="container mt-4">
+    {% for message in messages %}
+    <div class="alert alert-success alert-dismissible fade show shadow-sm rounded-3" role="alert">
+        <i class="bi bi-check-circle-fill me-2"></i>{{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<!-- A. HOME -->
+<section id="home" class="hero-section text-center">
+    <div class="container">
+        {% if profile %}
+            {% if profile.fotografia_perfil %}<img src="{{ profile.fotografia_perfil.url }}" alt="Foto Perfil" class="profile-img mb-4">{% endif %}
+            <h1 class="display-5 fw-bold mb-2">{{ profile.naran_kompletu }}</h1>
+            <p class="fs-4 text-dark fw-semibold mb-3">{{ profile.titulu_profisaun }}</p>
+            <p class="lead mx-auto text-light opacity-75 mb-4" style="max-width: 680px;">{{ profile.introdusaun_badak }}</p>
+            <div class="d-flex justify-content-center gap-3">
+                <a href="#contact" class="btn btn-primary btn-lg px-4 rounded-pill shadow"><i class="bi bi-envelope-fill me-2"></i>Contact Me</a>
+                <a href="#projects" class="btn btn-outline-light btn-lg px-4 rounded-pill">Haree Projetu</a>
+            </div>
+        {% else %}
+            <div class="py-4">
+                <h2 class="fw-bold mb-3">Bem-vindu ba Website Portfólio Pessoál</h2>
+                <p class="lead opacity-75 mb-4">Dadus perfil seidauk iha. Favór login iha Admin Dashboard hodi prienxe ita-nia perfil.</p>
+                <a href="/admin/" class="btn btn-light btn-lg px-4 rounded-pill fw-semibold"><i class="bi bi-box-arrow-in-right me-2"></i>Login iha /admin/</a>
+            </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- B. ABOUT ME -->
+<section id="about">
+    <div class="container">
+        <div class="text-center"><h2 class="section-title">About Me</h2><div class="section-divider"></div></div>
+        <div class="row g-4 align-items-center justify-content-center">
+            <div class="col-lg-7">
+                <div class="card custom-card p-4 p-md-5 bg-light">
+                    <h4 class="fw-bold mb-3 text-primary">Biografia</h4>
+                    <p class="text-secondary lh-lg">{{ profile.biografia|default:"Seidauk iha informasaun biografia." }}</p>
+                    <p class="text-secondary lh-lg mb-0">{{ profile.deskrisaun_an_rasik }}</p>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="card custom-card p-4">
+                    <h5 class="fw-bold mb-4 border-bottom pb-2">Informasaun Identidade</h5>
+                    <ul class="list-unstyled mb-0">
+                        {% if profile.data_moris %}<li class="mb-3 d-flex align-items-center"><i class="bi bi-calendar-event text-primary fs-5 me-3"></i><div><small class="text-muted d-block">Data Moris</small><strong>{{ profile.data_moris }}</strong></div></li>{% endif %}
+                        <li class="mb-3 d-flex align-items-center"><i class="bi bi-geo-alt-fill text-primary fs-5 me-3"></i><div><small class="text-muted d-block">Fatin Moris</small><strong>{{ profile.fatin_moris|default:"-" }}</strong></div></li>
+                        <li class="mb-3 d-flex align-items-center"><i class="bi bi-envelope-at-fill text-primary fs-5 me-3"></i><div><small class="text-muted d-block">Email</small><strong>{{ profile.email|default:"-" }}</strong></div></li>
+                        <li class="d-flex align-items-center"><i class="bi bi-telephone-fill text-primary fs-5 me-3"></i><div><small class="text-muted d-block">Telefone</small><strong>{{ profile.telefone|default:"-" }}</strong></div></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- C. EDUCATION -->
+<section id="education" style="background-color: var(--bg-soft);">
+    <div class="container">
+        <div class="text-center"><h2 class="section-title">Education</h2><div class="section-divider"></div></div>
+        <div class="row g-4 justify-content-center">
+            {% for edu in educations %}
+            <div class="col-md-6">
+                <div class="card custom-card edu-card h-100 p-4 bg-white">
+                    <span class="badge bg-primary-subtle text-primary px-3 py-2 rounded-pill fw-semibold mb-2" style="width: fit-content;"><i class="bi bi-mortarboard-fill me-1"></i>{{ edu.tinan_hahu }} – {{ edu.tinan_remata }}</span>
+                    <h5 class="fw-bold mt-2 mb-1">{{ edu.naran_instituisaun }}</h5>
+                    <p class="text-muted mb-0">{{ edu.nivel_edukasaun }}</p>
+                </div>
+            </div>
+            {% empty %}
+            <p class="text-center text-muted">Seidauk iha dadus edukasaun.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- D. SKILLS -->
+<section id="skills" style="background-color: #e7f6f6;">
+    <div class="container text-center">
+        <h2 class="section-title">Skills</h2><div class="section-divider"></div>
+        <div class="d-flex flex-wrap justify-content-center gap-3 mx-auto" style="max-width: 800px;">
+            {% for skill in skills %}
+                <span class="skill-badge text-dark"><i class="bi bi-check2-circle text-primary me-2"></i>{{ skill.naran_skill }}</span>
+            {% empty %}
+                <p class="text-muted">Seidauk iha dadus skills.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- E. PROJECTS -->
+<section id="projects" style="background-color: var(--bg-soft);">
+    <div class="container">
+        <div class="text-center"><h2 class="section-title">Projects</h2><div class="section-divider"></div></div>
+        <div class="row g-4">
+            {% for proj in projects %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card custom-card h-100 bg-white">
+                    {% if proj.fotografia_projetu %}<img src="{{ proj.fotografia_projetu.url }}" class="card-img-top" style="height: 210px; object-fit: cover;" alt="{{ proj.naran_projetu }}">{% endif %}
+                    <div class="card-body p-4 d-flex flex-column">
+                        <h5 class="card-title fw-bold">{{ proj.naran_projetu }}</h5>
+                        <p class="card-text text-secondary small flex-grow-1">{{ proj.deskrisaun_projetu }}</p>
+                        <div class="mb-3"><span class="badge bg-light text-dark border"><i class="bi bi-tools text-primary me-1"></i>{{ proj.teknolojia_uza }}</span></div>
+                        {% if proj.link_projetu %}<a href="{{ proj.link_projetu }}" target="_blank" class="btn btn-primary btn-sm rounded-pill w-100"><i class="bi bi-box-arrow-up-right me-1"></i>Haree Projetu</a>{% endif %}
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <p class="text-center text-muted">Seidauk iha dadus projetu.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- F. EXPERIENCE (OPSIONAL) -->
+<section id="experience">
+    <div class="container">
+        <div class="text-center"><h2 class="section-title">Experience</h2><div class="section-divider"></div></div>
+        <div class="row g-4 justify-content-center">
+            {% for exp in experiences %}
+            <div class="col-md-6">
+                <div class="card custom-card h-100 p-4 border-top border-4 border-primary">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h5 class="fw-bold mb-0">{{ exp.kargu_servisu }}</h5>
+                        <span class="badge bg-secondary-subtle text-dark">{{ exp.data_hahu_remata }}</span>
+                    </div>
+                    <h6 class="text-primary fw-semibold mb-3"><i class="bi bi-building me-1"></i>{{ exp.naran_instituisaun_empresa }}</h6>
+                    <p class="text-secondary small mb-0">{{ exp.deskrisaun_esperiensia }}</p>
+                </div>
+            </div>
+            {% empty %}
+            <p class="text-center text-muted">Seidauk iha dadus esperiénsia.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- G. CONTACT -->
+<section id="contact" style="background-color: var(--bg-soft);">
+    <div class="container">
+        <div class="text-center"><h2 class="section-title">Contact Me</h2><div class="section-divider"></div></div>
+        <div class="row justify-content-center">
+            <div class="col-lg-6">
+                <div class="card custom-card p-4 p-md-5 bg-white">
+                    <form method="POST">
+                        {% csrf_token %}
+                        <div class="mb-3"><label class="form-label fw-semibold">Naran Visitante</label><input type="text" name="naran_visitante" class="form-control" placeholder="Hatama ita-nia naran" required></div>
+                        <div class="mb-3"><label class="form-label fw-semibold">Email Visitante</label><input type="email" name="email_visitante" class="form-control" placeholder="ezemplu@email.com" required></div>
+                        <div class="mb-3"><label class="form-label fw-semibold">Assuntu</label><input type="text" name="assuntu" class="form-control" placeholder="Assuntu mensajen nian" required></div>
+                        <div class="mb-4"><label class="form-label fw-semibold">Mensajen</label><textarea name="mensajen" rows="4" class="form-control" placeholder="Hakerek ita-nia mensajen iha ne'e..." required></textarea></div>
+                        <button type="submit" class="btn btn-primary btn-lg w-100 rounded-pill fw-semibold shadow-sm"><i class="bi bi-send-fill me-2"></i>Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="text-white text-center py-4" style="background-color: #fbcfe8;">
+    <div class="container">
+        <p class="mb-1 fw-semibold">&copy; 2026 {{ profile.naran_kompletu|default:"Portofóliu Pessoál" }}</p>
+        <small class="text-white-50">Dezenvolve ho Python Django & Database MySQL</small>
+    </div>
+</footer>
+
+<button id="btnTop" class="btn btn-primary rounded-circle shadow" style="position: fixed; bottom: 25px; right: 25px; display: none; width: 45px; height: 45px; z-index: 999;"><i class="bi bi-arrow-up"></i></button>
+
+{% bootstrap_javascript %}
+
+<script>
+    const btnTop = document.getElementById("btnTop");
+    window.addEventListener("scroll", () => { btnTop.style.display = window.scrollY > 300 ? "block" : "none"; });
+    btnTop.addEventListener("click", () => { window.scrollTo({ top: 0, behavior: "smooth" }); });
+
+    const sections = document.querySelectorAll("section");
+    const navLinks = document.querySelectorAll(".navbar-nav .nav-link");
+    window.addEventListener("scroll", () => {
+        let current = "";
+        sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.getAttribute("id"); });
+        navLinks.forEach(l => {
+            l.classList.remove("active", "text-info", "fw-bold");
+            if (l.getAttribute("href") === `#${current}`) l.classList.add("active", "text-info", "fw-bold");
+        });
+    });
+</script>
+</body>
+</html>
